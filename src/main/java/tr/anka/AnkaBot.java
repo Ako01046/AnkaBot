@@ -162,12 +162,15 @@ public class AnkaBot extends JavaPlugin implements CommandExecutor, TabCompleter
                     }
 
                     if (tick % 4 == 0) {
+                        String takimOnEk = veri.takim.equals("kirmizi") ? "RED_" :
+                                           veri.takim.equals("mavi") ? "BLUE_" :
+                                           veri.takim.equals("yesil") ? "GREEN_" : "YELLOW_";
                         for (int x = -3; x <= 3; x++) {
                             for (int y = -2; y <= 2; y++) {
                                 for (int z = -3; z <= 3; z++) {
                                     Block blok = bot.getLocation().add(x, y, z).getBlock();
                                     if (blok.getBlockData() instanceof Bed) {
-                                        if (!blok.getType().name().startsWith(takimYunleri.get(veri.takim).name().split("_"))) {
+                                        if (!blok.getType().name().startsWith(takimOnEk)) {
                                             blok.setType(Material.AIR);
                                             bot.swingMainHand();
                                             Bukkit.broadcastMessage("§8[§eAnkaBot§8] §eAnkaBot §fbir yatak kirdi!");
