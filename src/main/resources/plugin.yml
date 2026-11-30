@@ -1,0 +1,8 @@
+name: AnkaBot
+version: 1.0
+main: tr.anka.AnkaBot
+api-version: '1.21'
+softdepend: [BedWarsTR]
+commands:
+  bot:
+    description: Yapay zeka AnkaBot yonetimi
